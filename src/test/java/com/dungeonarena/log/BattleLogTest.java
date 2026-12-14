@@ -115,4 +115,24 @@ class BattleLogTest {
         assertThrows(NoSuchElementException.class, browser::next);
         assertThrows(NoSuchElementException.class, browser::previous);
     }
+
+    @Test
+    @DisplayName("Mengunci perilaku last() dan size() pada banyak entri sebelum refactoring")
+    void last_afterMultipleRecords_returnsMostRecentEntryAndAccurateSize() {
+        // Arrange
+        BattleLog battleLog = new BattleLog(logger);
+        BattleEntry first = new BattleEntry(1, TurnPhase.START, "System", "Ronde 1 dimulai", 0);
+        BattleEntry middle = new BattleEntry(1, TurnPhase.PLAYER_ACTION, "Borin", "Slash", 14);
+        BattleEntry latest = new BattleEntry(1, TurnPhase.END, "System", "Ronde 1 selesai", 0);
+
+        // Act
+        battleLog.record(first);
+        battleLog.record(middle);
+        battleLog.record(latest);
+
+        // Assert
+        assertFalse(battleLog.isEmpty());
+        assertEquals(3, battleLog.size());
+        assertEquals(Optional.of(latest), battleLog.last());
+    }
 }
