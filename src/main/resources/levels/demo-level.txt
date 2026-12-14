@@ -1,6 +1,6 @@
 # Konfigurasi level demo Dungeon & Arena Tactical Engine
 # Baris komentar diawali '#'
-SKILLS;com.dungeonarena.skill.SlashSkill,com.dungeonarena.skill.FireballSkill,com.dungeonarena.skill.FrostBoltSkill,com.dungeonarena.skill.CannonBarrageSkill
+SKILLS;com.dungeonarena.skill.SlashSkill,com.dungeonarena.skill.FireballSkill,com.dungeonarena.skill.FrostBoltSkill,com.dungeonarena.skill.PoisonArrowSkill,com.dungeonarena.skill.CannonBarrageSkill
 ROOM;Training Hall;5;ROUND_LIMIT=3
 ENEMY;TrainingDummy;HP=999
 ROOM;Crypt of Bones;8
