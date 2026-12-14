@@ -9,8 +9,8 @@ import java.util.Objects;
 /**
  * Kalkulator damage pertempuran.
  * [KONSEP] Bagian 1 – Dependency Injection melalui konstruktor ({@link RandomGenerator}).
- * [KONSEP] Bagian 5 – Sengaja ditulis sebagai satu method {@link #calculate} yang panjang pada Fase 3
- * agar dapat di-refactor menjadi beberapa method kecil pada Fase 10 dengan pengaman unit test.
+ * [KONSEP] Bagian 5 – Method {@link #calculate} telah di-refactor aman pada Fase 10 dari satu
+ * method panjang menjadi lima method helper {@code private} tanpa mengubah satu pun unit test.
  */
 public class DamageCalculator {
 
@@ -46,22 +46,39 @@ public class DamageCalculator {
         }
 
         DamageType type = action.getDamageType();
-        int rawDamage = attackPower + action.getBasePower();
+        int rawDamage = computeRawDamage(attackPower, action);
         double resistance = defender.resistanceTo(type);
-        double typedDamage = rawDamage * resistance;
+        double typedDamage = applyResistance(rawDamage, resistance);
 
-        boolean critical = rng.nextDouble() < CRIT_CHANCE;
-        double critMultiplier = critical ? CRIT_MULTIPLIER : 1.0;
-        long scaledDamage = Math.round(typedDamage * critMultiplier);
-
-        int afterDefense = (int) Math.max(0L, scaledDamage - defender.getDefense());
-        int finalDamage;
-        if (resistance <= 0.0) {
-            finalDamage = 0;
-        } else {
-            finalDamage = Math.max(1, afterDefense);
-        }
+        // Hitung critical sebelum mengurangi defense target
+        boolean critical = rollCritical();
+        long scaledDamage = Math.round(typedDamage * (critical ? CRIT_MULTIPLIER : 1.0));
+        int afterDefense = applyDefense(scaledDamage, defender.getDefense());
+        int finalDamage = clampMinimum(afterDefense, resistance);
 
         return new DamageResult(finalDamage, critical, type);
+    }
+
+    private int computeRawDamage(int attackPower, AttackAction action) {
+        return attackPower + action.getBasePower();
+    }
+
+    private double applyResistance(int rawDamage, double resistance) {
+        return rawDamage * resistance;
+    }
+
+    private boolean rollCritical() {
+        return rng.nextDouble() < CRIT_CHANCE;
+    }
+
+    private int applyDefense(long damage, int defense) {
+        return (int) Math.max(0L, damage - defense);
+    }
+
+    private int clampMinimum(int damage, double resistance) {
+        if (resistance <= 0.0) {
+            return 0;
+        }
+        return Math.max(1, damage);
     }
 }
