@@ -1,0 +1,89 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.dungeonarena:dungeon-arena-engine >----------------
+[INFO] Building Dungeon & Arena Tactical Engine 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dungeon-arena-engine ---
+[INFO] Deleting D:\Emil\Kuliah\Tugas\PBO\UAS\dungeon-arena-engine\target
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-byte-buddy-agent) @ dungeon-arena-engine ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dungeon-arena-engine ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ dungeon-arena-engine ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 82 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dungeon-arena-engine ---
+[INFO] skip non existing resourceDirectory D:\Emil\Kuliah\Tugas\PBO\UAS\dungeon-arena-engine\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ dungeon-arena-engine ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ dungeon-arena-engine ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dungeonarena.combat.DamageCalculatorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.859 s -- in com.dungeonarena.combat.DamageCalculatorTest
+[INFO] Running com.dungeonarena.core.ActionPlanTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.dungeonarena.core.ActionPlanTest
+[INFO] Running com.dungeonarena.core.BattleEngineTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in com.dungeonarena.core.BattleEngineTest
+[INFO] Running com.dungeonarena.core.LevelLoaderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.dungeonarena.core.LevelLoaderTest
+[INFO] Running com.dungeonarena.core.RoomTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.dungeonarena.core.RoomTest
+[INFO] Running com.dungeonarena.entity.AbstractCombatantTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.dungeonarena.entity.AbstractCombatantTest
+[INFO] Running com.dungeonarena.entity.HeroSkillTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.dungeonarena.entity.HeroSkillTest
+[INFO] Running com.dungeonarena.entity.HeroTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.dungeonarena.entity.HeroTest
+[INFO] Running com.dungeonarena.entity.LspSubstitutionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.dungeonarena.entity.LspSubstitutionTest
+[INFO] Running com.dungeonarena.examples.badpractice.BadTrainingDummyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.dungeonarena.examples.badpractice.BadTrainingDummyTest
+[INFO] Running com.dungeonarena.examples.demo.AssertionInvariantTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.dungeonarena.examples.demo.AssertionInvariantTest
+[INFO] Running com.dungeonarena.exception.ExceptionHierarchyTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.dungeonarena.exception.ExceptionHierarchyTest
+[INFO] Running com.dungeonarena.item.ItemComparatorsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.dungeonarena.item.ItemComparatorsTest
+[INFO] Running com.dungeonarena.item.LootBagTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.dungeonarena.item.LootBagTest
+[INFO] Running com.dungeonarena.item.RarityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.dungeonarena.item.RarityTest
+[INFO] Running com.dungeonarena.log.BattleLogTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.dungeonarena.log.BattleLogTest
+[INFO] Running com.dungeonarena.log.ConsoleCombatLoggerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.dungeonarena.log.ConsoleCombatLoggerTest
+[INFO] Running com.dungeonarena.log.FileCombatLoggerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.dungeonarena.log.FileCombatLoggerTest
+[INFO] Running com.dungeonarena.rule.DamageTypeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.dungeonarena.rule.DamageTypeTest
+[INFO] Running com.dungeonarena.rule.SkillRegistryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.dungeonarena.rule.SkillRegistryTest
+[INFO] Running com.dungeonarena.rule.TurnPhaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.dungeonarena.rule.TurnPhaseTest
+[INFO] Running com.dungeonarena.skill.PoisonArrowSkillTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.dungeonarena.skill.PoisonArrowSkillTest
+[INFO] Running com.dungeonarena.ui.ConsoleInputTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.dungeonarena.ui.ConsoleInputTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 93, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.670 s
+[INFO] Finished at: 2026-12-15T03:06:29+07:00
+[INFO] ------------------------------------------------------------------------

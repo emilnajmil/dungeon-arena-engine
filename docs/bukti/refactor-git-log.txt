@@ -1,0 +1,14 @@
+7447991 refactor: pecah DamageCalculator menjadi method kecil
+42db369 refactor: BattleLog memakai ArrayDeque
+c9cf704 test: kunci perilaku BattleLog
+aac2704 feat(fase-9): contoh negatif LSP, demo assertion (-ea/-da), dan demo Error JVM
+b27ae6d docs(fase-8): simpan bukti git diff stat OCP
+f8e76fe feat(fase-8): tambah PoisonArrowSkill sebagai bukti OCP
+a05f5b0 feat(fase-7): engine pertempuran, level loader, UI konsol, dan demo level
+9b865ba feat(fase-6): SkillRegistry, SkillMetadata, ReflectionBenchmark, dan T23-T26
+6cdcf5a feat(fase-5): battle log, history browser, dan action plan
+4d2c93e feat(fase-4): item, generics LootBag, dan ItemComparators
+8f1b7dc feat(fase-3): skill, anotasi SkillRule, dan damage calculator
+3d32161 feat(fase-2): entitas tempur, efek status, senjata, dan ruangan (composition/aggregation/LSP)
+545f25a feat(fase-1): enum, custom exception, dan antarmuka RandomGenerator/CombatLogger
+d7af176 chore(fase-0): setup Maven, struktur package, dan Main
