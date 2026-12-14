@@ -2,22 +2,27 @@ package com.dungeonarena.log;
 
 import com.dungeonarena.rule.TurnPhase;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Deque;
 import java.util.Objects;
 import java.util.Optional;
 
 /**
  * Penyimpan riwayat peristiwa pertempuran dalam satu sesi permainan.
- * [KONSEP] Bagian 2 – Menggunakan {@link ArrayList} dinamis dan menyediakan {@link BattleHistoryBrowser}
- * berbasis {@link java.util.ListIterator} untuk menelusuri riwayat maju-mundur.
+ * [KONSEP] Bagian 2 – Menggunakan struktur penyimpanan berkapasitas terbatas ({@link ArrayDeque})
+ * dan menyediakan {@link BattleHistoryBrowser} berbasis {@link java.util.ListIterator}
+ * untuk menelusuri riwayat maju-mundur.
  * [KONSEP] Bagian 5 – Dependency injection: {@link CombatLogger} disuntik lewat konstruktor
- * sehingga dapat di-mock pada unit test. Struktur penyimpanan ini juga menjadi target
- * refactoring aman (ArrayList → ArrayDeque) pada Fase 10.
+ * sehingga dapat di-mock pada unit test. Struktur internal telah di-refactor aman dari
+ * {@link ArrayList} ke {@link ArrayDeque} (maksimal {@value #MAX_ENTRIES} entri) pada Fase 10.
  */
 public class BattleLog implements AutoCloseable {
 
-    private final List<BattleEntry> entries;
+    /** Batas maksimum entri riwayat yang disimpan di memori. */
+    public static final int MAX_ENTRIES = 200;
+
+    private final Deque<BattleEntry> entries;
     private final CombatLogger logger;
     private boolean open;
 
@@ -28,12 +33,13 @@ public class BattleLog implements AutoCloseable {
      */
     public BattleLog(CombatLogger logger) {
         this.logger = Objects.requireNonNull(logger, "logger tidak boleh null");
-        this.entries = new ArrayList<>();
+        this.entries = new ArrayDeque<>(MAX_ENTRIES);
         this.open = true;
     }
 
     /**
      * Mencatat satu entri baru ke riwayat dan meneruskannya ke {@link CombatLogger}.
+     * Jika jumlah entri mencapai {@value #MAX_ENTRIES}, entri tertua dihapus secara otomatis.
      *
      * @param entry entri pertempuran, tidak boleh {@code null}
      * @throws IllegalStateException jika log sudah ditutup
@@ -41,7 +47,10 @@ public class BattleLog implements AutoCloseable {
     public void record(BattleEntry entry) {
         ensureOpen();
         Objects.requireNonNull(entry, "entry tidak boleh null");
-        entries.add(entry);
+        if (entries.size() >= MAX_ENTRIES) {
+            entries.removeFirst();
+        }
+        entries.addLast(entry);
         logger.log(entry.format());
     }
 
@@ -69,10 +78,7 @@ public class BattleLog implements AutoCloseable {
 
     /** @return entri terakhir yang dicatat, atau kosong jika riwayat masih kosong */
     public Optional<BattleEntry> last() {
-        if (entries.isEmpty()) {
-            return Optional.empty();
-        }
-        return Optional.of(entries.get(entries.size() - 1));
+        return Optional.ofNullable(entries.peekLast());
     }
 
     /**
@@ -81,7 +87,7 @@ public class BattleLog implements AutoCloseable {
      * @return instance baru {@link BattleHistoryBrowser}
      */
     public BattleHistoryBrowser historyBrowser() {
-        return new BattleHistoryBrowser(entries);
+        return new BattleHistoryBrowser(new ArrayList<>(entries));
     }
 
     /**

@@ -135,4 +135,24 @@ class BattleLogTest {
         assertEquals(3, battleLog.size());
         assertEquals(Optional.of(latest), battleLog.last());
     }
+
+    @Test
+    @DisplayName("Riwayat dibatasi maksimal 200 entri dengan membuang entri tertua (ArrayDeque)")
+    void record_whenExceedingMaxEntries_evictsOldestEntry() {
+        // Arrange
+        BattleLog battleLog = new BattleLog(logger);
+        int totalEntries = BattleLog.MAX_ENTRIES + 5;
+
+        // Act
+        for (int i = 1; i <= totalEntries; i++) {
+            battleLog.record(i, TurnPhase.PLAYER_ACTION, "Borin", "Aksi #" + i, i);
+        }
+        BattleHistoryBrowser browser = battleLog.historyBrowser();
+        BattleEntry oldestKept = browser.next();
+
+        // Assert
+        assertEquals(BattleLog.MAX_ENTRIES, battleLog.size());
+        assertEquals("Aksi #6", oldestKept.description());
+        assertEquals(Optional.of("Aksi #" + totalEntries), battleLog.last().map(BattleEntry::description));
+    }
 }
