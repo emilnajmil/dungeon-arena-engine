@@ -1,0 +1,4 @@
+# Contoh file level rusak untuk demonstrasi NumberFormatException dan LevelLoadException
+SKILLS;com.dungeonarena.skill.SlashSkill,com.dungeonarena.skill.FireballSkill
+ROOM;Crypt of Bones;BUKAN_ANGKA
+ENEMY;Goblin;HP=30

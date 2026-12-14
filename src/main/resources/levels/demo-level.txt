@@ -1,0 +1,14 @@
+# Konfigurasi level demo Dungeon & Arena Tactical Engine
+# Baris komentar diawali '#'
+SKILLS;com.dungeonarena.skill.SlashSkill,com.dungeonarena.skill.FireballSkill,com.dungeonarena.skill.FrostBoltSkill,com.dungeonarena.skill.CannonBarrageSkill
+ROOM;Training Hall;5;ROUND_LIMIT=3
+ENEMY;TrainingDummy;HP=999
+ROOM;Crypt of Bones;8
+ENEMY;Goblin;HP=30
+ENEMY;SkeletonArcher;HP=40
+TRAP;3;Spike Trap;8;PHYSICAL
+LOOT;Weapon;Frost Dagger;RARE;1.2;120;6;ICE
+LOOT;Potion;Minor Potion;COMMON;0.3;15;25
+LOOT;Weapon;Rusty Sword;COMMON;3.5;10;2;PHYSICAL
+ROOM;Dragon's Lair;10
+ENEMY;EmberDragon;HP=180

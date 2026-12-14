@@ -1,0 +1,5 @@
+[LOG] === Mulai sesi: load-level ===
+[LOG] Gagal memuat level 'src\main\resources\levels\broken-level.txt': For input string: "BUKAN_ANGKA"
+[LOG] === Akhir sesi: load-level ===
+[GAGAL MEMUAT LEVEL] Gagal memuat konfigurasi level dari src\main\resources\levels\broken-level.txt
+  Penyebab: NumberFormatException - For input string: "BUKAN_ANGKA"

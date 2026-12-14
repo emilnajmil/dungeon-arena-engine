@@ -1,0 +1,306 @@
+[LOG] === Mulai sesi: load-level ===
+[LOG] === Akhir sesi: load-level ===
+====================================================
+     DUNGEON & ARENA TACTICAL ENGINE (DEMO)         
+====================================================
+
+>>> Memasuki Ruangan 1: Training Hall (5 petak) <<<
+[LOG] [Ronde 1 | Awal ronde] Sistem: Ronde 1 dimulai di Training Hall (0)
+
+=== ROOM 1: Training Hall ===   Ronde 1
+Musuh: Training Dummy [HP 999/999]  
+Giliran Borin [HP 120/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> [!] Input harus berupa angka. Coba lagi.
+> Pilih skill (0 batal): 1. Slash (0 MP, CD 0)  
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 1
+Musuh: Training Dummy [HP 999/999]  
+Giliran Aria [HP 70/70 | MP 60/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> [<] Rencana dibatalkan: Borin - Slash
+
+=== ROOM 1: Training Hall ===   Ronde 1
+Musuh: Training Dummy [HP 999/999]  
+Giliran Borin [HP 120/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 1
+Musuh: Training Dummy [HP 999/999]  
+Giliran Aria [HP 70/70 | MP 60/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Fireball (15 MP, CD 2)  2. Frost Bolt (12 MP, CD 1)  
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 1
+Musuh: Training Dummy [HP 999/999]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 1
+Musuh: Training Dummy [HP 999/999]  
+Giliran Ironclad [HP 150/150 | Fuel 40/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Cannon Barrage (20 Fuel, CD 2)  
+> [LOG] [Ronde 1 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 1 | Aksi pemain] Borin: Borin menyerang Training Dummy: 30 damage Fisik (CRITICAL!) (30)
+[LOG] [Ronde 1 | Aksi pemain] Aria: Aria menggunakan Fireball ke Training Dummy: 34 damage Api (magis) (34)
+[LOG] [Ronde 1 | Aksi pemain] Lyra: Lyra menyerang Training Dummy: 18 damage Fisik (18)
+[LOG] [Ronde 1 | Aksi pemain] Ironclad: Ironclad menggunakan Cannon Barrage ke Training Dummy: 34 damage Api (magis) (34)
+[LOG] [Ronde 1 | Akhir ronde] Sistem: Ronde 1 berakhir (0)
+[LOG] [Ronde 2 | Awal ronde] Sistem: Ronde 2 dimulai di Training Hall (0)
+
+=== ROOM 1: Training Hall ===   Ronde 2
+Musuh: Training Dummy [HP 999/999]  
+Giliran Borin [HP 120/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 2
+Musuh: Training Dummy [HP 999/999]  
+Giliran Aria [HP 70/70 | MP 45/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Fireball (15 MP, CD tersisa 1)  2. Frost Bolt (12 MP, CD 1)  
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 2
+Musuh: Training Dummy [HP 999/999]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 2
+Musuh: Training Dummy [HP 999/999]  
+Giliran Ironclad [HP 150/150 | Fuel 20/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> [LOG] [Ronde 2 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 2 | Aksi pemain] Borin: Borin menyerang Training Dummy: 20 damage Fisik (20)
+[LOG] [Ronde 2 | Aksi pemain] Aria: Aria menggunakan Frost Bolt ke Training Dummy: 30 damage Es (magis) (30)
+[LOG] [Ronde 2 | Aksi pemain] Lyra: Lyra menyerang Training Dummy: 18 damage Fisik (18)
+[LOG] [Ronde 2 | Aksi pemain] Ironclad: Ironclad menyerang Training Dummy: 16 damage Fisik (16)
+[LOG] [Ronde 2 | Akhir ronde] Sistem: Ronde 2 berakhir (0)
+[LOG] [Ronde 3 | Awal ronde] Sistem: Ronde 3 dimulai di Training Hall (0)
+
+=== ROOM 1: Training Hall ===   Ronde 3
+Musuh: Training Dummy [HP 999/999]  
+Giliran Borin [HP 120/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 3
+Musuh: Training Dummy [HP 999/999]  
+Giliran Aria [HP 70/70 | MP 33/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 3
+Musuh: Training Dummy [HP 999/999]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> 
+=== ROOM 1: Training Hall ===   Ronde 3
+Musuh: Training Dummy [HP 999/999]  
+Giliran Ironclad [HP 150/150 | Fuel 20/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Training Dummy [HP 999/999]  
+> [LOG] [Ronde 3 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 3 | Aksi pemain] Borin: Borin menyerang Training Dummy: 20 damage Fisik (20)
+[LOG] [Ronde 3 | Aksi pemain] Aria: Aria menyerang Training Dummy: 14 damage Fisik (14)
+[LOG] [Ronde 3 | Aksi pemain] Lyra: Lyra menyerang Training Dummy: 18 damage Fisik (18)
+[LOG] [Ronde 3 | Aksi pemain] Ironclad: Ironclad menyerang Training Dummy: 16 damage Fisik (16)
+[LOG] [Ronde 3 | Akhir ronde] Sistem: Ruangan Training Hall selesai pada ronde 3 (0)
+>>> Ruangan Training Hall berhasil diselesaikan! <<<
+
+>>> Memasuki Ruangan 2: Crypt of Bones (8 petak) <<<
+[LOG] [Ronde 4 | Awal ronde] Spike Trap: Borin menginjak Spike Trap di petak 3 (-8 HP) (8)
+[LOG] [Ronde 1 | Awal ronde] Sistem: Ronde 1 dimulai di Crypt of Bones (0)
+
+=== ROOM 2: Crypt of Bones ===   Ronde 1
+Musuh: Goblin [HP 30/30]  Skeleton Archer [HP 40/40]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Slash (0 MP, CD 0)  
+> Pilih target (0 batal): 1. Goblin [HP 30/30]  2. Skeleton Archer [HP 40/40]  
+> 
+=== ROOM 2: Crypt of Bones ===   Ronde 1
+Musuh: Goblin [HP 30/30]  Skeleton Archer [HP 40/40]  
+Giliran Aria [HP 70/70 | MP 33/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Fireball (15 MP, CD 2)  2. Frost Bolt (12 MP, CD 1)  
+> Pilih target (0 batal): 1. Goblin [HP 30/30]  2. Skeleton Archer [HP 40/40]  
+> 
+=== ROOM 2: Crypt of Bones ===   Ronde 1
+Musuh: Goblin [HP 30/30]  Skeleton Archer [HP 40/40]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Goblin [HP 30/30]  2. Skeleton Archer [HP 40/40]  
+> 
+=== ROOM 2: Crypt of Bones ===   Ronde 1
+Musuh: Goblin [HP 30/30]  Skeleton Archer [HP 40/40]  
+Giliran Ironclad [HP 150/150 | Fuel 20/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Cannon Barrage (20 Fuel, CD 2)  
+> [LOG] [Ronde 1 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 1 | Aksi pemain] Borin: Borin menggunakan Slash ke Goblin: 40 damage Fisik (CRITICAL!) (30)
+[LOG] [Ronde 1 | Aksi pemain] Lyra: Lyra menyerang Skeleton Archer: 17 damage Fisik (17)
+[LOG] [Ronde 1 | Aksi pemain] Ironclad: Ironclad menggunakan Cannon Barrage ke Skeleton Archer: 33 damage Api (magis) (23)
+[LOG] [Ronde 1 | Akhir ronde] Sistem: Ruangan Crypt of Bones selesai pada ronde 1 (0)
+[LOOT] Peti harta dibuka:
+  + Diperoleh: Frost Dagger (RARE, power 6)
+  + Diperoleh: Minor Potion (COMMON, power 25)
+  + Diperoleh: Rusty Sword (COMMON, power 2)
+>>> Ruangan Crypt of Bones berhasil diselesaikan! <<<
+
+>>> Memasuki Ruangan 3: Dragon's Lair (10 petak) <<<
+[LOG] [Ronde 1 | Awal ronde] Sistem: Ronde 1 dimulai di Dragon's Lair (0)
+
+=== ROOM 3: Dragon's Lair ===   Ronde 1
+Musuh: Ember Dragon [HP 180/180]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 180/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 1
+Musuh: Ember Dragon [HP 180/180]  
+Giliran Aria [HP 70/70 | MP 33/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 180/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 1
+Musuh: Ember Dragon [HP 180/180]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 180/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 1
+Musuh: Ember Dragon [HP 180/180]  
+Giliran Ironclad [HP 150/150 | Fuel 0/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 180/180]  
+> [LOG] [Ronde 1 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 1 | Aksi pemain] Borin: Borin menyerang Ember Dragon: 16 damage Fisik (16)
+[LOG] [Ronde 1 | Aksi pemain] Aria: Aria menyerang Ember Dragon: 10 damage Fisik (10)
+[LOG] [Ronde 1 | Aksi pemain] Lyra: Lyra menyerang Ember Dragon: 14 damage Fisik (14)
+[LOG] [Ronde 1 | Aksi pemain] Ironclad: Ironclad menyerang Ember Dragon: 12 damage Fisik (12)
+[LOG] [Ronde 1 | Aksi musuh] Ember Dragon: Ember Dragon menyerang Aria: 24 damage Fisik (CRITICAL!) (24)
+[LOG] [Ronde 1 | Akhir ronde] Sistem: Ronde 1 berakhir (0)
+[LOG] [Ronde 2 | Awal ronde] Sistem: Ronde 2 dimulai di Dragon's Lair (0)
+
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> === INVENTORY (5/10 item | Berat 5.7 kg | Nilai total 190 emas) ===
+Urutkan tampilan: 1. Bawaan (Comparable)  2. Multi-kriteria (Rarity -> Berat -> Nama)  0. Kembali
+>   1. Frost Dagger (RARE, power 6)
+  2. Healing Potion (UNCOMMON, power 40)
+  3. Minor Potion (COMMON, power 25)
+  4. Minor Potion (COMMON, power 25)
+  5. Rusty Sword (COMMON, power 2)
+
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> === RIWAYAT PERTEMPURAN ([n] berikutnya, [p] sebelumnya, [q] keluar) ===
+>   [Ronde 1 | Awal ronde] Sistem: Ronde 1 dimulai di Training Hall (0)
+>   [Ronde 1 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+>   [Ronde 1 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih item untuk dipakai/dipasang (0 batal):
+  1. Healing Potion (UNCOMMON, power 40)
+  2. Minor Potion (COMMON, power 25)
+  3. Frost Dagger (RARE, power 6)
+  4. Minor Potion (COMMON, power 25)
+  5. Rusty Sword (COMMON, power 2)
+> [+] Borin memasang Frost Dagger (Total Attack: 20)
+    Senjata lama (Iron Sword) dikembalikan ke LootBag.
+
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Slash (0 MP, CD 0)  
+> Pilih target (0 batal): 1. Ember Dragon [HP 128/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Aria [HP 46/70 | MP 33/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Fireball (15 MP, CD 2)  2. Frost Bolt (12 MP, CD 1)  
+> Pilih target (0 batal): 1. Ember Dragon [HP 128/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Slash (0 MP, CD 0)  
+> Pilih target (0 batal): 1. Ember Dragon [HP 128/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Ironclad [HP 150/150 | Fuel 0/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih skill (0 batal): 1. Cannon Barrage (20 Fuel, CD 2)  
+> [!] Mana Ironclad tidak cukup untuk Cannon Barrage (butuh 20, tersisa 0)
+    Silakan pilih aksi lain.
+
+=== ROOM 3: Dragon's Lair ===   Ronde 2
+Musuh: Ember Dragon [HP 128/180]  
+Giliran Ironclad [HP 150/150 | Fuel 0/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 128/180]  
+> [LOG] [Ronde 2 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 2 | Aksi pemain] Borin: Borin menggunakan Slash ke Ember Dragon: 24 damage Fisik (24)
+[LOG] [Ronde 2 | Aksi pemain] Aria: Aria menggunakan Frost Bolt ke Ember Dragon: 41 damage Es (magis) (41)
+[LOG] [Ronde 2 | Aksi pemain] Lyra: Lyra menggunakan Slash ke Ember Dragon: 22 damage Fisik (22)
+[LOG] [Ronde 2 | Aksi pemain] Ironclad: Ironclad menyerang Ember Dragon: 12 damage Fisik (12)
+[LOG] [Ronde 2 | Aksi musuh] Ember Dragon: Ember Dragon menyerang Aria: 21 damage Fisik (21)
+[LOG] [Ronde 2 | Akhir ronde] Sistem: Ronde 2 berakhir (0)
+[LOG] [Ronde 3 | Awal ronde] Sistem: Ronde 3 dimulai di Dragon's Lair (0)
+
+=== ROOM 3: Dragon's Lair ===   Ronde 3
+Musuh: Ember Dragon [HP 29/180]  
+Giliran Borin [HP 112/120 | MP 30/30]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 29/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 3
+Musuh: Ember Dragon [HP 29/180]  
+Giliran Aria [HP 25/70 | MP 21/60]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 29/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 3
+Musuh: Ember Dragon [HP 29/180]  
+Giliran Lyra [HP 85/85 | MP 45/45]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 29/180]  
+> 
+=== ROOM 3: Dragon's Lair ===   Ronde 3
+Musuh: Ember Dragon [HP 29/180]  
+Giliran Ironclad [HP 150/150 | Fuel 0/40]
+1. Serang  2. Skill  3. Item  4. Inventory  5. Riwayat  6. Batalkan rencana terakhir
+> Pilih target (0 batal): 1. Ember Dragon [HP 29/180]  
+> [LOG] [Ronde 3 | Perencanaan] Sistem: Fase perencanaan selesai (4 aksi) (4)
+[LOG] [Ronde 3 | Aksi pemain] Borin: Borin menyerang Ember Dragon: 16 damage Fisik (16)
+[LOG] [Ronde 3 | Aksi pemain] Aria: Aria menyerang Ember Dragon: 10 damage Fisik (10)
+[LOG] [Ronde 3 | Aksi pemain] Lyra: Lyra menyerang Ember Dragon: 14 damage Fisik (3)
+[LOG] [Ronde 3 | Akhir ronde] Sistem: Ruangan Dragon's Lair selesai pada ronde 3 (0)
+>>> Ruangan Dragon's Lair berhasil diselesaikan! <<<
+
+====================================================
+  KEMENANGAN! Seluruh ruangan dungeon ditaklukkan!
+  Total ronde      : 7
+  Catatan riwayat  : 50 entri
+  Item di LootBag  : 5/10 (nilai total 110 emas)
+====================================================
