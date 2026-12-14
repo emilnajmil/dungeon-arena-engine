@@ -1,0 +1,3 @@
+=== Demo Assertion (-ea vs -da) ===
+Memanggil simulateBrokenHpInvariant() dengan HP awal 10 dan damage 25...
+[PERINGATAN] Assertion nonaktif (-da): program lolos diam-diam dengan HP = -15

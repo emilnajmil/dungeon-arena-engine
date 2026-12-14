@@ -1,0 +1,5 @@
+=== Demo Assertion (-ea vs -da) ===
+Memanggil simulateBrokenHpInvariant() dengan HP awal 10 dan damage 25...
+Exception in thread "main" java.lang.AssertionError: Invarian HP dilanggar: HP tidak boleh negatif (-15)
+	at com.dungeonarena.examples.demo.AssertionDemo.simulateBrokenHpInvariant(AssertionDemo.java:36)
+	at com.dungeonarena.examples.demo.AssertionDemo.main(AssertionDemo.java:43)

@@ -1,0 +1,3 @@
+=== Demo Error JVM (StackOverflowError) ===
+Tertangkap (khusus demo): java.lang.StackOverflowError
+Penjelasan: StackOverflowError adalah turunan java.lang.Error, bukan Exception; pada aplikasi nyata Error dibiarkan menghentikan proses.
