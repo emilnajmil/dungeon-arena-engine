@@ -1,0 +1,14 @@
+﻿=== Benchmark Overhead Reflection API ===
+JVM       : Java 17.0.21.1 (OpenJDK 64-Bit Server VM)
+OS        : Windows 11 (amd64)
+Warm-up   : 50,000 iterasi per skenario
+Pengukuran: 1,000,000 iterasi per skenario
+
+Skenario                                     | Total (ms) |    ns / op |    Rasio
+---------------------------------------------+------------+------------+---------
+1. Panggilan langsung (skill.execute)        |     737.05 |      737.0 |    1.00x
+2. Method.invoke (Method ter-cache)          |     793.81 |      793.8 |    1.08x
+3. Refleksi penuh/turn (getAnnot+Method+inv) |     793.45 |      793.5 |    1.08x
+
+Checksum (anti-DCE): 110250000
+Catatan: Hasil bervariasi bergantung pada spesifikasi mesin, beban CPU, dan optimasi JIT.
