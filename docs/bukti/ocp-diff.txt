@@ -1,0 +1,11 @@
+$ git show --stat f8e76fe
+commit f8e76feff5e0d7cc87360c98e6c6882c9ab66d52
+Author: emilnajmil <najmil.afthan@gmail.com>
+Date:   Tue Dec 15 02:54:56 2026 +0700
+
+    feat(fase-8): tambah PoisonArrowSkill sebagai bukti OCP
+
+ .../com/dungeonarena/skill/PoisonArrowSkill.java   |  44 +++++++
+ src/main/resources/levels/demo-level.txt           |   2 +-
+ .../dungeonarena/skill/PoisonArrowSkillTest.java   | 139 +++++++++++++++++++++
+ 3 files changed, 184 insertions(+), 1 deletion(-)
