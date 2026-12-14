@@ -1,6 +1,17 @@
 package com.dungeonarena.entity;
 
+import com.dungeonarena.core.BattleContext;
+import com.dungeonarena.exception.InsufficientManaException;
+import com.dungeonarena.exception.SkillOnCooldownException;
 import com.dungeonarena.rule.DamageType;
+import com.dungeonarena.skill.ActionResult;
+import com.dungeonarena.skill.AttackAction;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 
 /**
  * Wahana taktis "Ironclad". Memakai <b>fuel</b> (bukan mana) untuk skill-nya.
@@ -15,6 +26,8 @@ public class SiegeMech extends AbstractCombatant {
     private final int maxFuel;
     private final int armorPlating;
     private int fuel;
+    private final List<AttackAction> skills = new ArrayList<>();
+    private int[] cooldowns = new int[0];
 
     /**
      * @param name         nama mech
@@ -65,6 +78,45 @@ public class SiegeMech extends AbstractCombatant {
         fuel = Math.min(maxFuel, fuel + amount);
     }
 
+    /** Menambahkan skill mech (misalnya {@code CannonBarrageSkill}) dan memperpanjang array cooldown. */
+    public void addSkill(AttackAction skill) {
+        skills.add(Objects.requireNonNull(skill, "skill"));
+        cooldowns = Arrays.copyOf(cooldowns, skills.size());
+    }
+
+    /**
+     * Menjalankan skill mech dengan mengonsumsi fuel dan menetapkan cooldown.
+     *
+     * @throws InsufficientManaException jika fuel tersisa tidak mencukupi
+     * @throws SkillOnCooldownException  jika skill masih dalam masa cooldown
+     */
+    public ActionResult castSkill(int skillIndex, BattleContext ctx)
+            throws InsufficientManaException, SkillOnCooldownException {
+        Objects.requireNonNull(ctx, "ctx");
+        AttackAction skill = skills.get(skillIndex);
+        if (cooldowns[skillIndex] > 0) {
+            throw new SkillOnCooldownException(skill.getName(), cooldowns[skillIndex]);
+        }
+        int cost = skill.getResourceCost();
+        if (fuel < cost) {
+            throw new InsufficientManaException(name, skill.getName(), cost, fuel);
+        }
+        ActionResult result = skill.execute(ctx);
+        consumeFuel(cost);
+        cooldowns[skillIndex] = skill.getCooldownTurns();
+        return result;
+    }
+
+    @Override
+    public void onRoundStart() {
+        super.onRoundStart();
+        for (int i = 0; i < cooldowns.length; i++) {
+            if (cooldowns[i] > 0) {
+                cooldowns[i]--;
+            }
+        }
+    }
+
     public int getFuel() {
         return fuel;
     }
@@ -75,5 +127,13 @@ public class SiegeMech extends AbstractCombatant {
 
     public int getArmorPlating() {
         return armorPlating;
+    }
+
+    public List<AttackAction> getSkills() {
+        return Collections.unmodifiableList(skills);
+    }
+
+    public int getCooldown(int skillIndex) {
+        return cooldowns[skillIndex];
     }
 }

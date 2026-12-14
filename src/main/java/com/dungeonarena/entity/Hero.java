@@ -1,10 +1,19 @@
 package com.dungeonarena.entity;
 
+import com.dungeonarena.combat.DamageCalculator;
+import com.dungeonarena.combat.DamageResult;
+import com.dungeonarena.core.BattleContext;
 import com.dungeonarena.effect.Buff;
+import com.dungeonarena.exception.InsufficientManaException;
 import com.dungeonarena.exception.InvalidMoveException;
+import com.dungeonarena.exception.SkillOnCooldownException;
 import com.dungeonarena.item.Weapon;
+import com.dungeonarena.skill.ActionResult;
+import com.dungeonarena.skill.AttackAction;
+import com.dungeonarena.skill.TargetScope;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
@@ -16,8 +25,11 @@ import java.util.Optional;
  * [KONSEP] Bagian 1 – Aggregation: {@code equippedWeapon} (0..1) dibuat di luar Hero dan tetap ada
  * walau Hero berganti senjata atau tumbang; {@link #equip(Weapon)} mengembalikan senjata lama.
  * [KONSEP] Bagian 1 – Association: {@code currentTarget} menyimpan lawan yang dipilih pemain.
+ * [KONSEP] Bagian 1 – Dependency: {@link #performAttack(Combatant, AttackAction, DamageCalculator)}
+ * menerima {@link DamageCalculator} hanya sebagai parameter method tanpa menyimpannya sebagai field.
  * [KONSEP] Bagian 1 – Atribut terderivasi {@code /totalAttack}.
- * [KONSEP] Bagian 2 – {@code ArrayList<Buff>} dinamis; {@link #removeExpiredBuffs()} memakai {@link Iterator#remove()}.
+ * [KONSEP] Bagian 2 – Array primitif {@code cooldowns : int[]} sejajar dengan daftar {@code skills},
+ * dan {@code ArrayList<Buff>} dinamis; {@link #removeExpiredBuffs()} memakai {@link Iterator#remove()}.
  */
 public class Hero extends AbstractCombatant {
 
@@ -25,6 +37,8 @@ public class Hero extends AbstractCombatant {
     private final int maxMana;
     private int mana;
     private Weapon equippedWeapon;
+    private final List<AttackAction> skills = new ArrayList<>();
+    private int[] cooldowns = new int[0];
     private final ArrayList<Buff> buffs = new ArrayList<>();
     private Combatant currentTarget;
 
@@ -106,12 +120,81 @@ public class Hero extends AbstractCombatant {
         return removed;
     }
 
-    /** Efek status diproses dulu, lalu durasi buff dikurangi dan yang kedaluwarsa dihapus. */
+    /**
+     * Menambahkan skill ke daftar skill hero dan memperpanjang array primitif {@code cooldowns}
+     * dengan nilai awal 0 (siap dipakai).
+     */
+    public void addSkill(AttackAction skill) {
+        skills.add(Objects.requireNonNull(skill, "skill"));
+        cooldowns = Arrays.copyOf(cooldowns, skills.size());
+    }
+
+    /**
+     * Merapal skill berdasarkan indeks pada daftar {@code skills}.
+     * Memeriksa cooldown dan kecukupan mana sebelum eksekusi; jika gagal, mana dan cooldown tidak berubah.
+     *
+     * @param skillIndex indeks skill pada {@link #getSkills()}
+     * @param target     target utama (wajib hidup untuk skill {@code SINGLE})
+     * @param ctx        konteks pertempuran berisi kalkulator damage dan logger
+     * @return hasil eksekusi skill
+     * @throws InsufficientManaException jika mana tersisa lebih kecil dari biaya skill
+     * @throws SkillOnCooldownException  jika skill masih dalam masa jeda cooldown
+     */
+    public ActionResult castSkill(int skillIndex, Combatant target, BattleContext ctx)
+            throws InsufficientManaException, SkillOnCooldownException {
+        Objects.requireNonNull(ctx, "ctx");
+        AttackAction skill = skills.get(skillIndex);
+        if (cooldowns[skillIndex] > 0) {
+            throw new SkillOnCooldownException(skill.getName(), cooldowns[skillIndex]);
+        }
+        int cost = skill.getResourceCost();
+        if (mana < cost) {
+            throw new InsufficientManaException(name, skill.getName(), cost, mana);
+        }
+
+        BattleContext executionContext = buildExecutionContext(skill, target, ctx);
+        ActionResult result = skill.execute(executionContext);
+        consumeMana(cost);
+        cooldowns[skillIndex] = skill.getCooldownTurns();
+        return result;
+    }
+
+    /**
+     * Melakukan serangan langsung dengan {@link DamageCalculator} sebagai parameter method.
+     * [KONSEP] Bagian 1 – Dependency: {@code Hero} hanya bergantung sementara pada
+     * {@code DamageCalculator} selama pemanggilan method ini, tanpa menyimpannya sebagai field.
+     */
+    public DamageResult performAttack(Combatant target, AttackAction action, DamageCalculator calculator) {
+        Objects.requireNonNull(target, "target");
+        Objects.requireNonNull(action, "action");
+        Objects.requireNonNull(calculator, "calculator");
+        if (!target.isAlive()) {
+            throw new InvalidMoveException("Target " + target.getName() + " sudah tumbang");
+        }
+        DamageResult result = calculator.calculate(this, getTotalAttack(), target, action);
+        target.takeDamage(result.amount(), result.type());
+        return result;
+    }
+
+    private BattleContext buildExecutionContext(AttackAction skill, Combatant target, BattleContext ctx) {
+        if (skill.getTargetScope() == TargetScope.SINGLE && target != null) {
+            return new BattleContext(this, List.of(target), ctx.getCalculator(),
+                    ctx.getLogger().orElse(null));
+        }
+        return ctx;
+    }
+
+    /** Efek status diproses dulu, durasi buff dikurangi, lalu semua cooldown diturunkan 1 ronde. */
     @Override
     public void onRoundStart() {
         super.onRoundStart();
         buffs.forEach(Buff::tick);
         removeExpiredBuffs();
+        for (int i = 0; i < cooldowns.length; i++) {
+            if (cooldowns[i] > 0) {
+                cooldowns[i]--;
+            }
+        }
     }
 
     /** @param amount mana yang dipakai, harus {@code 0 <= amount <= getMana()} */
@@ -153,5 +236,20 @@ public class Hero extends AbstractCombatant {
     /** @return tampilan baca-saja dari buff aktif */
     public List<Buff> getBuffs() {
         return Collections.unmodifiableList(buffs);
+    }
+
+    /** @return daftar skill yang dimiliki hero (baca-saja) */
+    public List<AttackAction> getSkills() {
+        return Collections.unmodifiableList(skills);
+    }
+
+    /** @return sisa ronde cooldown untuk skill pada indeks tersebut */
+    public int getCooldown(int skillIndex) {
+        return cooldowns[skillIndex];
+    }
+
+    /** @return salinan defensif array cooldown agar array internal tidak dapat diubah dari luar */
+    public int[] getCooldowns() {
+        return cooldowns.clone();
     }
 }
