@@ -1,0 +1,17 @@
+# Hasil build Maven
+target/
+
+# Hasil kompilasi manual (javac -d out)
+out/
+*.class
+
+# Log runtime game (FileCombatLogger)
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
