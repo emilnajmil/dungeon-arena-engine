@@ -1,0 +1,115 @@
+@startuml 03-items-generics
+' Item, LootBag<T extends LootItem>, wildcard, Comparable & Comparator (varargs) — Bagian 2.
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty members
+title Gambar 2.1 - Item, LootBag<T extends LootItem>, Comparable & Comparator
+
+interface "Comparable<T>" as Comparable <<java.lang>> {
+  +compareTo(o : T) : int
+}
+interface "Iterable<T>" as Iterable <<java.lang>> {
+  +iterator() : Iterator<T>
+}
+interface "Comparator<T>" as Comparator <<java.util>> {
+  +compare(a : T, b : T) : int
+}
+
+abstract class LootItem {
+  -name : String
+  -rarity : Rarity
+  -weight : double
+  -value : int
+  #LootItem(name : String, rarity : Rarity, weight : double, value : int)
+  +{abstract} getPower() : int
+  +compareTo(other : LootItem) : int
+  +equals(o : Object) : boolean
+  +hashCode() : int
+}
+
+enum Rarity {
+  COMMON(1)
+  UNCOMMON(2)
+  RARE(3)
+  EPIC(4)
+  LEGENDARY(5)
+  -rank : int
+  +getRank() : int
+}
+
+class Weapon {
+  -attackBonus : int
+  -damageType : DamageType
+  +getPower() : int
+}
+
+class Potion {
+  -healAmount : int
+  +getPower() : int
+}
+
+class LootBag<T extends LootItem> {
+  -items : ArrayList<T>
+  -capacity : int
+  +/totalWeight : double
+  +LootBag(capacity : int)
+  +add(item : T) : void {throws InventoryFullException}
+  +remove(item : T) : boolean
+  +size() : int
+  +getCapacity() : int
+  +{static} totalValue(items : Collection<? extends LootItem>) : double
+  +transferAllTo(destination : Collection<? super T>) : void
+  +sorted(cmp : Comparator<? super T>) : List<T>
+  +sortedNatural() : List<T>
+  +iterator() : Iterator<T>
+}
+
+class ItemComparators <<utility>> {
+  +{static} BY_RARITY_DESC : Comparator<LootItem>
+  +{static} BY_WEIGHT_ASC : Comparator<LootItem>
+  +{static} BY_NAME : Comparator<LootItem>
+  -ItemComparators()
+  +{static} <T> chain(comparators : Comparator<T>...) : Comparator<T> «@SafeVarargs»
+}
+
+Comparable <|.. LootItem : <<bind>> T -> LootItem
+Iterable <|.. LootBag : <<bind>> T -> T
+LootItem <|-- Weapon
+LootItem <|-- Potion
+LootItem "*" --> "-rarity\n1" Rarity
+LootBag "1" o-- "-items\n0..*" LootItem : {size() <= capacity}
+ItemComparators ..> Comparator : <<create>>
+ItemComparators ..> LootItem
+LootBag ..> Comparator : parameter sorted()
+
+note right of LootItem
+  **Comparable (urutan bawaan)**:
+  rarity menurun, lalu power menurun.
+  equals/hashCode berbasis name + rarity.
+end note
+
+note bottom of LootBag
+  **Wildcard (PECS)**
+  totalValue(Collection<? extends LootItem>) -> hanya MEMBACA (producer)
+  transferAllTo(Collection<? super T>) -> hanya MENULIS (consumer)
+  contoh: LootBag<Weapon>.transferAllTo(List<LootItem>)
+
+  **Type erasure**: saat runtime T dihapus menjadi batas atasnya (LootItem),
+  sehingga LootBag<Weapon>.getClass() == LootBag<Potion>.getClass();
+  tidak bisa new T[] dan tidak bisa instanceof LootBag<Weapon>.
+
+  **length vs size vs capacity**: size() = jumlah item aktif,
+  getCapacity() = batas maksimum yang dipaksa add().
+end note
+
+note right of ItemComparators
+  **Comparator multi-kriteria + varargs**:
+  bag.sorted(chain(BY_RARITY_DESC,
+                   BY_WEIGHT_ASC, BY_NAME))
+end note
+@enduml

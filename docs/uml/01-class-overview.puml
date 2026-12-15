@@ -1,0 +1,216 @@
+@startuml 01-class-overview
+' Diagram kelas utama — Bagian 1 (relasi, visibilitas, atribut terderivasi, multiplicity, role name).
+' Disusun dari kode terakhir (javap -p target/classes). Getter sederhana sengaja tidak ditampilkan.
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 25
+skinparam ranksep 45
+hide empty members
+title Gambar 1.1 - Diagram Kelas Utama Dungeon & Arena Tactical Engine
+
+interface Combatant <<interface>> {
+  +getName() : String
+  +getCurrentHp() : int
+  +getMaxHp() : int
+  +isAlive() : boolean
+  +takeDamage(amount : int, type : DamageType) : int
+  +applyStatus(effect : StatusEffect) : void
+  +resistanceTo(type : DamageType) : double
+  +onRoundStart() : void
+}
+
+abstract class AbstractCombatant {
+  #name : String
+  #maxHp : int
+  #currentHp : int
+  #baseAttack : int
+  #defense : int
+  #speed : int
+  -statusEffects : List<StatusEffect>
+  +/isAlive : boolean {= currentHp > 0}
+  +takeDamage(amount : int, type : DamageType) : int «final»
+  +heal(amount : int) : int «final»
+  #onDamaged(amount : int, type : DamageType) : void
+  +applyStatus(effect : StatusEffect) : void
+  +onRoundStart() : void
+}
+
+class Hero {
+  -heroClass : HeroClass
+  -maxMana : int
+  -mana : int
+  -equippedWeapon : Weapon
+  -skills : List<AttackAction>
+  -cooldowns : int[]
+  -buffs : ArrayList<Buff>
+  -currentTarget : Combatant
+  +/totalAttack : int {= baseAttack + weapon.attackBonus}
+  +equip(w : Weapon) : Weapon
+  +setCurrentTarget(target : Combatant) : void
+  +castSkill(skillIndex : int, target : Combatant, ctx : BattleContext) : ActionResult
+  +performAttack(target : Combatant, action : AttackAction, calc : DamageCalculator) : DamageResult
+  +removeExpiredBuffs() : int
+  +consumeMana(amount : int) : void
+}
+
+class SiegeMech {
+  -maxFuel : int
+  -armorPlating : int
+  -fuel : int
+  -skills : List<AttackAction>
+  -cooldowns : int[]
+  +consumeFuel(amount : int) : void
+  +castSkill(skillIndex : int, ctx : BattleContext) : ActionResult
+}
+
+abstract class Enemy {
+  +chooseTarget(candidates : List<T>) : Optional<T>
+}
+
+class Weapon {
+  -attackBonus : int
+  -damageType : DamageType
+  +getPower() : int
+}
+
+class GameSession {
+  -rooms : List<Room>
+  -battleLog : BattleLog
+  -party : List<Hero>
+  -mech : SiegeMech
+  -inventory : LootBag<LootItem>
+  -engine : BattleEngine
+  +start() : boolean
+  -cleanupSession() : void
+}
+
+class Room {
+  -name : String
+  -roundLimit : int
+  -tiles : Tile[]
+  -traps : List<Trap>
+  -enemies : List<Enemy>
+  -loot : List<LootItem>
+  -destroyed : boolean
+  +/isCleared : boolean {= semua musuh mati}
+  +addTrap(pos : int, name : String, dmg : int, type : DamageType) : Trap
+  +addEnemy(enemy : Enemy) : void
+  +getTiles() : Tile[] {salinan}
+  +destroy() : void
+}
+
+class Tile {
+  -index : int
+  -type : TileType
+  ~Tile(index : int, type : TileType)
+}
+
+class Trap {
+  -position : int
+  -name : String
+  -damage : int
+  -damageType : DamageType
+  -triggered : boolean
+  ~Trap(pos : int, name : String, dmg : int, type : DamageType)
+  +trigger(target : Combatant) : int
+}
+
+class "LootBag<T extends LootItem>" as LootBag {
+  -items : ArrayList<T>
+  -capacity : int
+  +/totalWeight : double {= Σ item.weight}
+  +add(item : T) : void
+  +size() : int
+  +getCapacity() : int
+}
+
+class BattleLog {
+  +{static} MAX_ENTRIES : int = 200
+  -entries : Deque<BattleEntry>
+  -logger : CombatLogger
+  -open : boolean
+  +record(entry : BattleEntry) : void
+  +historyBrowser() : BattleHistoryBrowser
+  +close() : void
+}
+
+class DamageCalculator {
+  +{static} CRIT_CHANCE : double = 0.15
+  +{static} CRIT_MULTIPLIER : double = 1.5
+  -rng : RandomGenerator
+  +DamageCalculator(rng : RandomGenerator)
+  +calculate(attacker : Combatant, attackPower : int, defender : Combatant, action : AttackAction) : DamageResult
+}
+
+interface RandomGenerator <<interface>> {
+  +nextDouble() : double
+  +nextInt(bound : int) : int
+}
+
+interface CombatLogger <<interface>> {
+  +log(message : String) : void
+  +close() : void
+}
+
+' ---------- Pengaturan tata letak agar ringkas ke samping ----------
+Combatant -[hidden]right- GameSession
+GameSession -[hidden]down- Room
+LootBag -[hidden]down- BattleLog
+BattleLog -[hidden]down- CombatLogger
+
+' ---------- Generalization & Realization ----------
+Combatant <|.. AbstractCombatant
+AbstractCombatant <|-- Hero
+AbstractCombatant <|-- Enemy
+AbstractCombatant <|-- SiegeMech
+
+' ---------- Composition (filled diamond) ----------
+GameSession "1" *-- "-rooms\n1..*" Room
+GameSession "1" *-- "-battleLog\n1" BattleLog
+Room "1" *-- "-tiles\n1..*" Tile
+Room "1" *-- "-traps\n0..*" Trap
+
+' ---------- Aggregation (hollow diamond) ----------
+GameSession "1" o-- "-party\n1..3" Hero
+GameSession "1" o-- "-mech\n0..1" SiegeMech
+GameSession "1" o-- "-inventory\n1" LootBag
+Room "1" o-- "-enemies\n1..*" Enemy
+Hero "0..1" o-- "-equippedWeapon\n0..1" Weapon
+
+' ---------- Association ----------
+Hero "attacker\n1" -[norank]-> "-currentTarget\n0..1" Combatant : menyerang
+DamageCalculator "1" --> "-rng\n1" RandomGenerator
+BattleLog "1" --> "-logger\n1" CombatLogger
+
+' ---------- Dependency ----------
+Hero ..> DamageCalculator : <<use>>\nparameter performAttack()
+
+note top of Room
+  **Composition**: Tile[] dan Trap dibuat
+  di dalam Room; getTiles() mengembalikan
+  salinan; destroy() mengosongkan
+  tiles dan traps (ikut musnah).
+end note
+
+note bottom of Weapon
+  **Aggregation**: Weapon tetap ada walau
+  Hero tumbang; equip() mengembalikan
+  senjata lama untuk disimpan di LootBag.
+end note
+
+legend left
+  |= Notasi |= Arti |
+  | + | public |
+  | # | protected |
+  | - | private |
+  | ~ | package-private |
+  | / | atribut terderivasi (dihitung, tidak disimpan) |
+  | belah ketupat penuh | composition |
+  | belah ketupat kosong | aggregation |
+  | garis putus-putus + panah | dependency |
+  | segitiga kosong | generalization / realization |
+endlegend
+@enduml

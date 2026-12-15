@@ -1,0 +1,103 @@
+@startuml 06-lsp-before-after
+' Pelanggaran LSP (BadTrainingDummy) vs perbaikan (TrainingDummy) — Bagian 1.
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty members
+title Gambar 1.3 - LSP: BadTrainingDummy (melanggar) vs TrainingDummy (benar)
+
+interface Combatant <<interface>> {
+  +getName() : String
+  +getCurrentHp() : int
+  +isAlive() : boolean
+  +takeDamage(amount : int, type : DamageType) : int
+  +applyStatus(effect : StatusEffect) : void
+  +resistanceTo(type : DamageType) : double
+  +onRoundStart() : void
+}
+
+note top of Combatant
+  **Kontrak (Javadoc)**
+  pre : amount >= 0 (jika dilanggar -> IllegalArgumentException)
+  post: 0 <= currentHp <= maxHp
+  applyStatus() SELALU menerima efek (boleh lewat resistance),
+  TIDAK boleh melempar exception.
+end note
+
+class PoisonArrowSkill {
+  #onHit(actor, target : Combatant, result, ctx) : void
+}
+note bottom of PoisonArrowSkill
+  target.applyStatus(new PoisonEffect(...))
+  Kode klien ini benar untuk SEMUA Combatant.
+end note
+
+package "SEBELUM - examples.badpractice (contoh negatif, tidak dipakai game)" #FDECEA {
+  class BadTrainingDummy {
+    -{static} NAME : String
+    -maxHp : int
+    -currentHp : int
+    +takeDamage(amount : int, type : DamageType) : int
+    +applyStatus(effect : StatusEffect) : void
+    +onRoundStart() : void
+  }
+  note bottom of BadTrainingDummy
+    **Melanggar LSP**
+    applyStatus() -> throw UnsupportedOperationException
+       ("Dummy tidak bisa diracun")
+    takeDamage() -> currentHp -= amount (HP bisa negatif)
+    Akibat: PoisonArrowSkill crash (BadTrainingDummyTest, T34).
+  end note
+}
+
+package "SESUDAH - entity (dipakai game)" #E8F5E9 {
+  abstract class AbstractCombatant {
+    #maxHp : int
+    #currentHp : int
+    -statusEffects : List<StatusEffect>
+    +takeDamage(amount : int, type : DamageType) : int «final»
+    +heal(amount : int) : int «final»
+    +applyStatus(effect : StatusEffect) : void
+    +onRoundStart() : void
+  }
+  abstract class Enemy
+  class TrainingDummy {
+    +TrainingDummy(maxHp : int)
+    +onRoundStart() : void
+  }
+  class SkeletonArcher {
+    +resistanceTo(type : DamageType) : double
+  }
+  note bottom of TrainingDummy
+    **Mematuhi LSP**
+    onRoundStart(): heal(maxHp) lalu super.onRoundStart()
+    -> racun tetap bekerja, HP tetap 0..maxHp.
+    Room 1 selesai lewat roundLimit = 3,
+    bukan dengan mengakali HP (LspSubstitutionTest, T33).
+  end note
+  note bottom of SkeletonArcher
+    Kebal racun lewat resistanceTo(POISON) = 0,
+    tanpa melempar exception.
+  end note
+}
+
+package "ALTERNATIF - pemecahan interface (ISP), usulan esai, TIDAK ada di kode" #EEEEEE {
+  interface Damageable <<usulan>> {
+    +takeDamage(amount : int, type : DamageType) : int
+  }
+  interface StatusReceiver <<usulan>> {
+    +applyStatus(effect : StatusEffect) : void
+  }
+}
+
+Combatant <|.. BadTrainingDummy
+Combatant <|.. AbstractCombatant
+AbstractCombatant <|-- Enemy
+Enemy <|-- TrainingDummy
+Enemy <|-- SkeletonArcher
+PoisonArrowSkill ..> Combatant : <<use>>\napplyStatus()
+@enduml

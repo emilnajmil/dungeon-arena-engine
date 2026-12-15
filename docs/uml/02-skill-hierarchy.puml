@@ -1,0 +1,156 @@
+@startuml 02-skill-hierarchy
+' Hierarki skill, anotasi @SkillRule, dan bukti OCP pada BattleEngine — Bagian 1 & 3.
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 65
+hide empty members
+title Gambar 1.2 - Hierarki Skill, @SkillRule, dan BattleEngine (OCP)
+
+interface AttackAction <<interface>> {
+  +getName() : String
+  +getDamageType() : DamageType
+  +getBasePower() : int
+  +getTargetScope() : TargetScope
+  +getResourceCost() : int «default»
+  +getCooldownTurns() : int «default»
+  +getResourceType() : ResourceType «default»
+  +execute(ctx : BattleContext) : ActionResult
+}
+
+abstract class AbstractSkill {
+  -rule : SkillRule
+  #AbstractSkill()
+  +getName() : String
+  +getDamageType() : DamageType
+  +getResourceCost() : int
+  +getCooldownTurns() : int
+  +getResourceType() : ResourceType
+  +getTargetScope() : TargetScope
+  +execute(ctx : BattleContext) : ActionResult
+  #onHit(actor : Combatant, target : Combatant, result : DamageResult, ctx : BattleContext) : void
+  -resolveTargets(ctx : BattleContext) : List<Combatant>
+}
+
+class SlashSkill <<@SkillRule>> {
+  -basePower : int = 8
+  +getBasePower() : int
+}
+class FireballSkill <<@SkillRule>> {
+  -basePower : int = 20
+  +getBasePower() : int
+}
+class FrostBoltSkill <<@SkillRule>> {
+  -basePower : int = 16
+  +getBasePower() : int
+}
+class PoisonArrowSkill <<@SkillRule>> {
+  -{static} POISON_DAMAGE_PER_TURN : int
+  -{static} POISON_DURATION_TURNS : int
+  -basePower : int = 10
+  +getBasePower() : int
+  #onHit(actor : Combatant, target : Combatant, result : DamageResult, ctx : BattleContext) : void
+}
+class CannonBarrageSkill <<@SkillRule>> {
+  -basePower : int = 18
+  +getBasePower() : int
+  +getTargetScope() : TargetScope
+}
+
+class "@interface SkillRule" as SkillRule <<(@,#FF9900) annotation>> {
+  .. @Retention(RUNTIME) @Target(TYPE) @Documented ..
+  +displayName() : String
+  +manaCost() : int
+  +cooldownTurns() : int = 0
+  +damageType() : DamageType = PHYSICAL
+  +resource() : ResourceType = MANA
+}
+
+enum TargetScope {
+  SINGLE
+  ALL_ENEMIES
+}
+
+enum DamageType {
+  PHYSICAL
+  FIRE
+  ICE
+  LIGHTNING
+  POISON
+  -displayName : String
+  -magical : boolean
+  +label() : String
+}
+
+enum ResourceType {
+  MANA
+  FUEL
+  -displayName : String
+}
+
+class BattleEngine {
+  -{static} BASIC_ATTACK : AttackAction
+  -calculator : DamageCalculator
+  -battleLog : BattleLog
+  +executePhase(phase : TurnPhase, allies : List<Combatant>, room : Room, plan : ActionPlan, round : int) : void
+  +executePlan(plan : ActionPlan, round : int) : void
+  +executeAction(planned : PlannedAction, round : int) : Optional<ActionResult>
+  +executeEnemyActions(allies : List<Combatant>, room : Room, round : int) : void
+}
+
+class "BattleEngine.BasicStrikeAction" as BasicStrike <<nested, private>> {
+  +execute(ctx : BattleContext) : ActionResult
+}
+
+interface StatusEffect <<interface>> {
+  +tick(target : Combatant) : void
+  +isExpired() : boolean «default»
+}
+
+class PoisonEffect {
+  -damagePerTurn : int
+  -remainingTurns : int
+  +tick(target : Combatant) : void
+}
+
+' ---------- Realization & Generalization ----------
+AttackAction <|.. AbstractSkill
+AttackAction <|.. BasicStrike
+BattleEngine +-- BasicStrike
+AbstractSkill <|-- SlashSkill
+AbstractSkill <|-- FireballSkill
+AbstractSkill <|-- FrostBoltSkill
+AbstractSkill <|-- PoisonArrowSkill
+AbstractSkill <|-- CannonBarrageSkill
+
+' ---------- Asosiasi SkillRule diletakkan ke kanan agar tidak bertumpuk dengan panah pewarisan ----------
+AbstractSkill "1" -right-> "-rule\n1" SkillRule : dibaca via\ngetClass().getAnnotation()
+SkillRule ..> DamageType
+SkillRule ..> ResourceType
+AttackAction ..> TargetScope
+
+BattleEngine ..> AttackAction : <<use>>\nhanya execute(ctx)
+PoisonArrowSkill ..> PoisonEffect : <<create>>
+StatusEffect <|.. PoisonEffect
+
+note right of BattleEngine
+  **OCP**: loop tempur hanya mengenal AttackAction
+  dan Combatant. Tidak ada instanceof / switch
+  terhadap skill atau musuh konkret.
+  PoisonArrowSkill ditambahkan pada commit terpisah
+  tanpa mengubah kelas ini (docs/bukti/ocp-diff.txt).
+end note
+
+legend right
+  **Nilai @SkillRule pada tiap skill (dari kode)**
+  |= Skill |= displayName |= manaCost |= cooldownTurns |= damageType |= resource |
+  | SlashSkill | "Slash" | 0 | 0 | PHYSICAL | MANA |
+  | FireballSkill | "Fireball" | 15 | 2 | FIRE | MANA |
+  | FrostBoltSkill | "Frost Bolt" | 12 | 1 | ICE | MANA |
+  | PoisonArrowSkill | "Poison Arrow" | 10 | 2 | POISON | MANA |
+  | CannonBarrageSkill | "Cannon Barrage" | 20 | 2 | FIRE | FUEL |
+endlegend
+@enduml

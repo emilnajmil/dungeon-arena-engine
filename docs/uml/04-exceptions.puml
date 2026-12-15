@@ -1,0 +1,147 @@
+@startuml 04-exceptions
+' Hierarki Throwable dan exception game — Bagian 4.
+' Menggunakan left to right direction + 3 package agar tersusun vertikal dan proporsional (lebar <= 1,5x tinggi).
+left to right direction
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 20
+skinparam ranksep 40
+hide empty members
+title Gambar 4.1 - Hierarki Throwable: Error, Unchecked, dan Checked Exception di Game
+
+skinparam class {
+  BackgroundColor<<error>> #F8D7DA
+  BackgroundColor<<unchecked>> #FFF3CD
+  BackgroundColor<<checked>> #D4EDDA
+  BackgroundColor<<jdk>> #EEEEEE
+}
+
+class Throwable <<jdk>>
+class Exception <<jdk>>
+
+package "Error (fatal JVM)" #FDF2F2 {
+  class Error <<error>>
+  class StackOverflowError <<error>>
+  class AssertionError <<error>>
+
+  Error <|-- StackOverflowError
+  Error <|-- AssertionError
+
+  note right of StackOverflowError
+    ErrorDemo: rekursi tanpa batas.
+    Ditangkap HANYA untuk demonstrasi.
+  end note
+
+  note right of AssertionError
+    AssertionDemo / AbstractCombatant.takeDamage:
+    muncul hanya jika dijalankan dengan -ea.
+  end note
+}
+
+package "Checked" #F1F8F2 {
+  class IOException <<checked>>
+  class GameException <<checked>> {
+    +GameException(message : String)
+    +GameException(message : String, cause : Throwable)
+  }
+  class InsufficientManaException <<checked>> {
+    -actorName : String
+    -skillName : String
+    -required : int
+    -available : int
+    +InsufficientManaException(actorName : String, skillName : String, required : int, available : int)
+  }
+  class SkillOnCooldownException <<checked>> {
+    -skillName : String
+    -turnsLeft : int
+    +SkillOnCooldownException(skillName : String, turnsLeft : int)
+  }
+  class InventoryFullException <<checked>> {
+    -capacity : int
+    +InventoryFullException(capacity : int)
+  }
+  class LevelLoadException <<checked>> {
+    +LevelLoadException(message : String, cause : Throwable)
+  }
+
+  GameException <|-- InsufficientManaException
+  GameException <|-- SkillOnCooldownException
+  GameException <|-- InventoryFullException
+  GameException <|-- LevelLoadException
+  LevelLoadException ..> IOException : <<cause>>\nexception chaining
+
+  note right of IOException
+    LevelLoader.loadRaw(): multi-catch
+    IOException | NumberFormatException,
+    lalu rethrow (throw ex); finally
+    menutup reader + sesi log.
+  end note
+
+  note top of GameException
+    Basis exception game (checked):
+    kesalahan wajar saat bermain, WAJIB ditangani/throws.
+    ConsoleMenu.handleAction() menangkap
+    InsufficientManaException | SkillOnCooldownException.
+  end note
+}
+
+package "Unchecked (RuntimeException)" #FFFBF0 {
+  class RuntimeException <<unchecked>>
+  class IndexOutOfBoundsException <<unchecked>>
+  class ArrayIndexOutOfBoundsException <<unchecked>>
+  class NullPointerException <<unchecked>>
+  class IllegalArgumentException <<unchecked>>
+  class NumberFormatException <<unchecked>>
+  class IllegalStateException <<unchecked>>
+  class UnsupportedOperationException <<unchecked>>
+  class NoSuchElementException <<unchecked>>
+  class InputMismatchException <<unchecked>>
+  class InvalidMoveException <<unchecked>> {
+    +InvalidMoveException(message : String)
+  }
+
+  RuntimeException <|-- IndexOutOfBoundsException
+  IndexOutOfBoundsException <|-- ArrayIndexOutOfBoundsException
+  RuntimeException <|-- NullPointerException
+  RuntimeException <|-- IllegalArgumentException
+  IllegalArgumentException <|-- NumberFormatException
+  RuntimeException <|-- IllegalStateException
+  RuntimeException <|-- UnsupportedOperationException
+  RuntimeException <|-- NoSuchElementException
+  NoSuchElementException <|-- InputMismatchException
+  RuntimeException <|-- InvalidMoveException
+
+  note right of InputMismatchException
+    ConsoleInput.readChoice():
+    input "abc" -> ditangkap,
+    pemain diminta ulang.
+  end note
+
+  note right of InvalidMoveException
+    Bug pemrograman (target sudah mati),
+    bukan kesalahan pemain -> unchecked.
+  end note
+
+  note right of UnsupportedOperationException
+    Dilempar BadTrainingDummy.applyStatus()
+    (contoh pelanggaran LSP).
+  end note
+}
+
+' ---------- Pewarisan utama ----------
+Throwable <|-- Error
+Throwable <|-- Exception
+Exception <|-- IOException
+Exception <|-- GameException
+Exception <|-- RuntimeException
+LevelLoadException ..> NumberFormatException : <<cause>>
+
+legend bottom
+  |<#F8D7DA> Error | fatal JVM, normalnya tidak ditangkap |
+  |<#FFF3CD> Unchecked | turunan RuntimeException, tidak wajib ditangani |
+  |<#D4EDDA> Checked | wajib try-catch atau throws |
+endlegend
+@enduml

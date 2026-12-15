@@ -1,0 +1,173 @@
+@startuml 08-testing-di-mock
+' Struktur unit testing: Dependency Injection & Mocking dengan JUnit 5 + Mockito — Bagian 5.
+left to right direction
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 25
+skinparam ranksep 45
+hide empty members
+title Gambar 5.1 - Struktur Pengujian: Dependency Injection dan Mocking
+
+skinparam class {
+  BackgroundColor<<test>> #E8F4FD
+  BackgroundColor<<mock>> #FFF3CD
+  BackgroundColor<<prod>> #E8F5E9
+}
+
+package "Kelas Pengujian (src/test/java)" #EEF6FC {
+  class DamageCalculatorTest <<test>> {
+    -@Mock rng : RandomGenerator
+    +T01..T05 (damage, crit, resist)
+  }
+
+  class HeroSkillTest <<test>> {
+    -@Mock rng : RandomGenerator
+    +T08..T10 (mana & cooldown)
+  }
+
+  class SkillRegistryTest <<test>> {
+    -@Mock rng : RandomGenerator
+    +T23..T26 (refleksi @SkillRule)
+  }
+
+  class BattleLogTest <<test>> {
+    -@Mock logger : CombatLogger
+    +T18..T20 + ring buffer 200
+  }
+
+  class LevelLoaderTest <<test>> {
+    -@Mock logger : CombatLogger
+    +T29..T31 (valid, rusak, finally)
+  }
+
+  class LootBagTest <<test>> {
+    +T13..T15 (kapasitas, wildcard, erasure)
+  }
+
+  class ConsoleInputTest <<test>> {
+    +T27..T28 (InputMismatch, menu)
+  }
+}
+
+package "Kelas yang Diuji (SUT)" #FFFFFF {
+  class DamageCalculator {
+    -rng : RandomGenerator
+    +DamageCalculator(rng : RandomGenerator)
+    +calculate(...) : DamageResult
+  }
+
+  class Hero {
+    +castSkill(...) : ActionResult
+    +performAttack(...) : DamageResult
+  }
+
+  class SkillRegistry {
+    +register(...) : SkillMetadata
+    +invokeDynamically(...) : ActionResult
+  }
+
+  class BattleLog {
+    -logger : CombatLogger
+    +BattleLog(logger : CombatLogger)
+    +record(...) : void
+    +close() : void
+  }
+
+  class LevelLoader {
+    -battleLog : BattleLog
+    -logger : CombatLogger
+    +load(path : Path) : LevelData
+  }
+
+  class "LootBag<T>" as LootBag {
+    +add(item : T) : void
+    +sorted(...) : List<T>
+  }
+
+  class ConsoleInput {
+    -scanner : Scanner
+    +readChoice(min : int, max : int) : int
+  }
+}
+
+package "Antarmuka Dependensi (DI)" #F8F9FA {
+  interface RandomGenerator <<interface>> {
+    +nextDouble() : double
+    +nextInt(bound : int) : int
+  }
+
+  interface CombatLogger <<interface>> {
+    +log(message : String) : void
+    +close() : void
+  }
+}
+
+package "Implementasi Produksi" #F1F8F2 {
+  class JavaRandomGenerator <<prod>> {
+    -random : Random
+    +nextDouble() : double
+    +nextInt(bound : int) : int
+  }
+
+  class ConsoleCombatLogger <<prod>> {
+    -out : PrintStream
+    +log(message : String) : void
+    +close() : void
+  }
+
+  class FileCombatLogger <<prod>> {
+    -writer : BufferedWriter
+    +log(message : String) : void
+    +close() : void
+  }
+}
+
+package "Mock Mockito (@ExtendWith)" #FFFBF0 {
+  class "RandomGenerator (Mockito)" as MockRng <<mock>> {
+    +when(rng.nextDouble()).thenReturn(...)
+  }
+
+  class "CombatLogger (Mockito)" as MockLogger <<mock>> {
+    +verify(logger).log(...)
+    +verify(logger).close()
+  }
+}
+
+' ---------- Test -> SUT ----------
+DamageCalculatorTest ..> DamageCalculator : «test»
+HeroSkillTest ..> Hero : «test»
+SkillRegistryTest ..> SkillRegistry : «test»
+BattleLogTest ..> BattleLog : «test»
+LevelLoaderTest ..> LevelLoader : «test»
+LootBagTest ..> LootBag : «test»
+ConsoleInputTest ..> ConsoleInput : «test»
+
+' ---------- DI pada SUT ----------
+DamageCalculator --> RandomGenerator : DI konstruktor
+BattleLog --> CombatLogger : DI konstruktor
+LevelLoader --> CombatLogger : DI konstruktor
+
+' ---------- Realisasi produksi & mock ----------
+RandomGenerator <|.. JavaRandomGenerator
+RandomGenerator <|.. MockRng
+CombatLogger <|.. ConsoleCombatLogger
+CombatLogger <|.. FileCombatLogger
+CombatLogger <|.. MockLogger
+
+' ---------- Test -> Mock ----------
+DamageCalculatorTest ..> MockRng : @Mock
+HeroSkillTest ..> MockRng : @Mock
+SkillRegistryTest ..> MockRng : @Mock
+BattleLogTest ..> MockLogger : @Mock
+LevelLoaderTest ..> MockLogger : @Mock
+
+note bottom of MockRng
+  **Dependency Injection & Mocking**:
+  Dependensi (RandomGenerator, CombatLogger) masuk lewat konstruktor (DI).
+  Mock membuat hasil critical hit & pencatatan log deterministik
+  tanpa angka acak sungguhan dan tanpa menulis file sistem.
+end note
+@enduml

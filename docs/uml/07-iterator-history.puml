@@ -1,0 +1,102 @@
+@startuml 07-iterator-history
+' ListIterator pada riwayat pertempuran (maju-mundur) dan rencana aksi (undoLast) — Bagian 2.
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 55
+hide empty members
+title Gambar 2.2 - ListIterator pada Riwayat Pertempuran dan Rencana Aksi
+
+interface "Iterator<E>" as Iterator <<java.util>> {
+  +hasNext() : boolean
+  +next() : E
+  +remove() : void
+}
+
+interface "ListIterator<E>" as ListIterator <<java.util>> {
+  +hasNext() : boolean
+  +next() : E
+  +hasPrevious() : boolean
+  +previous() : E
+  +remove() : void
+}
+
+package "log - Riwayat Pertempuran (maju-mundur)" #F4F8FB {
+  class BattleLog {
+    +{static} MAX_ENTRIES : int = 200
+    -entries : Deque<BattleEntry>
+    -logger : CombatLogger
+    -open : boolean
+    +record(entry : BattleEntry) : void
+    +size() : int
+    +last() : Optional<BattleEntry>
+    +historyBrowser() : BattleHistoryBrowser
+    +close() : void
+  }
+
+  class BattleEntry <<record>> {
+    -round : int
+    -phase : TurnPhase
+    -actorName : String
+    -description : String
+    -amount : int
+    +format() : String
+  }
+
+  class BattleHistoryBrowser {
+    -iterator : ListIterator<BattleEntry>
+    +BattleHistoryBrowser(entries : List<BattleEntry>)
+    +hasNext() : boolean
+    +next() : BattleEntry
+    +hasPrevious() : boolean
+    +previous() : BattleEntry
+  }
+}
+
+package "core - Rencana Aksi (batalkan aksi terakhir)" #FDF8F2 {
+  class ActionPlan {
+    -planned : List<PlannedAction>
+    +add(action : PlannedAction) : void
+    +undoLast() : Optional<PlannedAction>
+    +getAll() : List<PlannedAction>
+    +size() : int
+    +isEmpty() : boolean
+    +clear() : void
+  }
+
+  class PlannedAction <<record>> {
+    -actor : Combatant
+    -action : AttackAction
+    -targets : List<Combatant>
+  }
+}
+
+Iterator <|-- ListIterator
+
+BattleLog "1" *-- "-entries\n0..200" BattleEntry : ArrayDeque\n(ring buffer)
+BattleLog ..> BattleHistoryBrowser : <<create>>\nhistoryBrowser()
+BattleHistoryBrowser "1" --> "-iterator\n1" ListIterator : <<bind>> E -> BattleEntry
+BattleHistoryBrowser ..> BattleEntry
+
+ActionPlan "1" *-- "-planned\n0..*" PlannedAction
+ActionPlan ..> ListIterator : <<use>>\nundoLast()
+
+note bottom of BattleHistoryBrowser
+  **Navigasi dua arah ([n] / [p] di menu Riwayat)**:
+  Konstruktor menyalin daftar ke ArrayList lalu memanggil
+  listIterator() agar aman dari ConcurrentModificationException.
+  next() memajukan kursor, previous() memundurkan kursor.
+end note
+
+note bottom of ActionPlan
+  **Batalkan rencana terakhir (undoLast)**:
+  1. iterator = planned.listIterator(planned.size())
+  2. cek hasPrevious() (jika kosong -> Optional.empty())
+  3. removed = iterator.previous()
+  4. iterator.remove()
+  5. kembalikan Optional.of(removed)
+end note
+@enduml

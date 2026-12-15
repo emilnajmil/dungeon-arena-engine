@@ -1,0 +1,93 @@
+@startuml 05-reflection-sequence
+' Alur Reflection API di SkillRegistry (sekali saat startup) dan pemanggilan langsung saat bertempur — Bagian 3.
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+autonumber
+title Gambar 3.1 - Sequence Diagram Alur Reflection pada SkillRegistry
+
+participant "Main" as Main
+participant "GameFactory" as Factory
+participant "LevelLoader" as Loader
+participant "SkillRegistry" as Registry
+participant "Class<?>" as Clazz
+participant "Constructor<?>" as Ctor
+participant "Method" as Meth
+participant "Field" as Fld
+participant "BattleEngine" as Engine
+participant "Hero" as Hero
+participant "skill : AttackAction" as Skill
+
+== Startup (refleksi hanya di sini) ==
+Main -> Factory : createSession(levelPath, scanner, out)
+Factory -> Loader : load(levelPath)
+Loader --> Factory : LevelData(skillClassNames, rooms)
+Factory -> Registry : registerAll(skillClassNames)
+
+loop untuk setiap nama kelas dari baris SKILLS;
+  Registry -> Clazz : Class.forName(className)
+  Clazz --> Registry : Class<?> c
+  Registry -> Clazz : AttackAction.class.isAssignableFrom(c)
+  alt bukan AttackAction
+    Registry --> Factory : throw IllegalArgumentException
+  end
+  Registry -> Clazz : c.getAnnotation(SkillRule.class)
+  alt anotasi tidak ada (null)
+    Registry --> Factory : throw IllegalStateException("... tidak memiliki anotasi @SkillRule")
+  end
+  Registry -> Clazz : c.getDeclaredConstructor()
+  Clazz --> Registry : Constructor<?> ctor
+  Registry -> Ctor : ctor.newInstance()
+  Ctor --> Registry : AttackAction instance
+  Registry -> Clazz : c.getMethod("execute", BattleContext.class)
+  Clazz --> Registry : Method executeMethod
+  Registry -> Registry : new SkillMetadata(rule..., instance, executeMethod)\nbyClassName.put(...) / byDisplayName.put(...)  <<cache>>
+  alt ClassNotFoundException | NoSuchMethodException |\nInstantiationException | IllegalAccessException |\nInvocationTargetException (multi-catch)
+    Registry --> Factory : throw GameException(pesan, cause)
+  end
+end
+
+Factory -> Registry : findByClassName("...FireballSkill")
+Registry --> Factory : Optional<SkillMetadata>
+Factory -> Hero : addSkill(metadata.instance())
+
+== Pertempuran (setiap turn, TANPA refleksi) ==
+Engine -> Hero : castSkill(skillIndex, target, ctx)
+note right of Hero
+  Aturan @SkillRule sudah dibaca sekali saat startup
+  (di cache SkillRegistry & field rule AbstractSkill).
+  Tidak ada panggilan Reflection API di loop tempur.
+end note
+alt cooldowns[skillIndex] > 0
+  Hero --> Engine : throw SkillOnCooldownException(skill.getName(), turnsLeft)
+end
+Hero -> Skill : getResourceCost()  <<dari cache @SkillRule>>
+Skill --> Hero : cost (manaCost)
+alt mana < cost
+  Hero --> Engine : throw InsufficientManaException(name, skillName, cost, mana)
+end
+Hero -> Skill : execute(executionContext)
+Skill --> Hero : ActionResult
+Hero -> Hero : consumeMana(cost)
+Hero -> Skill : getCooldownTurns()  <<dari cache @SkillRule>>
+Skill --> Hero : cooldownTurns
+Hero -> Hero : cooldowns[skillIndex] = cooldownTurns
+Hero --> Engine : ActionResult
+
+== Demo esai / test saja (bukan alur game) ==
+Registry -> Meth : invokeDynamically(): executeMethod.invoke(instance, ctx)
+Meth --> Registry : Object -> (ActionResult)
+Registry -> Clazz : inspectPrivateBasePower(): getDeclaredField("basePower")
+Clazz --> Registry : Field field
+Registry -> Fld : setAccessible(true)
+Registry -> Fld : getInt(skill)
+Fld --> Registry : int basePower
+note right of Fld
+  Risiko: menembus private, rapuh bila nama
+  field berubah. Tanpa setAccessible(true)
+  -> IllegalAccessException
+  (readPrivateBasePowerWithoutOverride).
+end note
+@enduml
